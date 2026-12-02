@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111310">
+<title>The Digital Grimoire</title>
+<style>
+:root{
+ --bg:#10120f;--panel:#191d18;--panel2:#20251e;--line:#343b30;
+ --text:#e9e5d8;--muted:#aaa995;--gold:#b9a477;--green:#829078;
+ --paper:#d8cbb0;--ink:#29251f;--danger:#c17d70;
+ --plum:#76566b;--moss:#65745b;--wax:#c2a878;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#383044 0%,#20251e 34%,var(--bg) 72%);color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+body:before{content:"☾  ✦  ·  ✧  ·  ✦  ☽";position:fixed;inset:auto 0 12px;text-align:center;color:#a18a72;opacity:.22;letter-spacing:18px;font-size:17px;pointer-events:none;z-index:0}
+header{box-shadow:0 8px 30px #0005}
+.brand-mark{color:#c2a878;text-shadow:0 0 14px #c2a87866}
+.panel{box-shadow:inset 0 1px #ffffff08,0 12px 30px #0003}
+.primary{box-shadow:0 0 18px #b9a47720}
+
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{border-bottom:1px solid var(--line);background:#11140fdd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.topbar{max-width:1200px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{font-size:27px;color:var(--gold)}
+.brand h1{font-size:20px;letter-spacing:2px;text-transform:uppercase;margin:0;font-weight:normal}
+.brand small{display:block;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:2px;margin-top:5px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button,.secondary,.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 13px;border-radius:4px}
+nav button:hover,nav button.active,.tab.active{border-color:var(--line);background:var(--panel2);color:var(--text)}
+main{max-width:1200px;margin:0 auto;padding:38px 24px 70px}
+.view{display:none}.view.active{display:block}
+.eyebrow{color:var(--gold);font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,43px);font-weight:normal;margin:10px 0}
+.lead{color:var(--muted);max-width:680px;line-height:1.7;margin:0 0 28px}
+.panel{background:linear-gradient(145deg,#1d221b,#171a16);border:1px solid var(--line);border-radius:8px;padding:22px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+label{display:block;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;margin:18px 0 8px}
+textarea,input,select{width:100%;background:#10130f;border:1px solid #3a4135;border-radius:4px;color:var(--text);padding:13px;outline:none}
+textarea:focus,input:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+select{max-width:100%}
+.primary{background:var(--gold);color:#171912;border:1px solid var(--gold);padding:12px 17px;border-radius:4px;font-weight:bold}
+.primary:hover{background:#cbb88d}
+.secondary{border-color:var(--line);padding:11px 14px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.note{color:var(--muted);font:12px/1.6 Arial,sans-serif;margin-top:13px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.sigil-card{background:linear-gradient(135deg,#e1d4b8,#d4c5a7);color:#29251f;border:1px solid #8d8068;border-radius:3px;padding:12px;text-align:center;min-width:0;box-shadow:2px 4px 12px #0004}
+.sigil-card canvas{width:100%;aspect-ratio:1;display:block;background:#d9cdb3}
+.sigil-card h3{font-variant:small-caps;letter-spacing:1.5px}
+
+.sigil-card h3{font-size:14px;font-weight:normal;margin:8px 0 3px}
+.sigil-card small{font:10px Arial,sans-serif;color:#656455}
+.sigil-card button{margin-top:9px;border:1px solid #8c866f;background:transparent;color:#292b22;border-radius:3px;padding:7px 10px;font:11px Arial,sans-serif}
+.empty{color:var(--muted);text-align:center;padding:35px 10px;border:1px dashed var(--line);border-radius:6px;line-height:1.7}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{border:1px solid var(--line);padding:9px 13px}
+.dictionary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:17px}
+.entry-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.entry h3{font-size:19px;font-weight:normal;margin:0 0 6px}
+.tag{font:9px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--gold);border:1px solid #514a36;padding:4px 6px;border-radius:3px;white-space:nowrap}
+.entry p{color:var(--muted);font:13px/1.65 Arial,sans-serif}
+.entry button{background:transparent;color:var(--gold);border:0;padding:5px 0;font:12px Arial,sans-serif}
+.saved-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.saved-item{border:1px solid var(--line);background:var(--panel);padding:12px;border-radius:6px}
+.saved-item canvas{width:100%;background:var(--paper);display:block}
+.saved-item p{color:var(--muted);font:12px Arial,sans-serif;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:#777b6d;font:11px Arial,sans-serif;letter-spacing:1px}
+.disclaimer{border-left:2px solid var(--gold);padding:10px 14px;background:#22251d;color:var(--muted);font:12px/1.6 Arial,sans-serif;margin-top:20px}
+.hidden{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.dictionary-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column;padding:15px}.brand h1{font-size:17px}main{padding:28px 15px 50px}.results,.dictionary-grid,.saved-list{grid-template-columns:1fr 1fr}.panel{padding:16px}}
+@media(max-width:380px){.results,.dictionary-grid,.saved-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topbar">
+  <div class="brand"><span class="brand-mark">✧</span><div><h1>The Digital Grimoire</h1><small>HERBS · MOONS · SYMBOLS · OLD LORE</small></div></div>
+  <nav aria-label="Main navigation">
+   <button class="active" data-view="home">Home</button>
+   <button data-view="creator">Sigil Creator</button>
+   <button data-view="dictionary">Dictionary</button>
+   <button data-view="practice">Craft & Practice</button>
+   <button data-view="collection">My Collection</button>
+  </nav>
+ </div>
+</header>
+<main>
+<section id="home" class="view active">
+ <div class="eyebrow">A living reference journal</div>
+ <h2>Welcome to the Grimoire</h2>
+ <p class="lead">A quiet place to explore symbolism, folklore, botanical knowledge, crystals, and the art of making personal sigils.</p>
+ <div class="grid">
+  <div class="panel">
+   <div class="eyebrow">01 · Create</div><h2 style="font-size:27px">The Sigil Studio</h2>
+   <p class="lead" style="font-size:14px;margin-bottom:18px">Turn a phrase into three distinct symbolic designs. Experiment with letter-based, geometric, and abstract approaches.</p>
+   <button class="primary" data-go="creator">Open Sigil Creator →</button>
+  </div>
+  <div class="panel">
+   <div class="eyebrow">02 · Discover</div><h2 style="font-size:27px">The Reference Library</h2>
+   <p class="lead" style="font-size:14px;margin-bottom:18px">Browse concise entries on herbs, crystals, symbols, tools, and folklore—with context and safety notes.</p>
+   <button class="secondary" data-go="dictionary">Explore the Dictionary →</button>
+  </div>
+ </div>
+ <div class="disclaimer">The dictionary separates cultural traditions and spiritual associations from scientific evidence. Entries are educational, not medical advice; never eat, burn, inhale, or apply an unfamiliar plant or mineral based on folklore.</div>
+</section>
+
+<section id="creator" class="view">
+ <div class="eyebrow">The Sigil Studio · 01</div><h2>Give an idea a symbol.</h2>
+ <p class="lead">Enter a short phrase. The studio will create three variations using different visual approaches. These are artistic designs for personal reflection, not guaranteed supernatural effects.</p>
+ <div class="grid">
+  <div class="panel">
+   <label for="phrase">Your phrase or intention</label>
+   <textarea id="phrase" maxlength="120" placeholder="e.g. I welcome courage and curiosity"></textarea>
+   <label for="method">Generation method</label>
+   <select id="method">
+    <option value="mixed">A combination of all three</option>
+    <option value="traditional">Traditional letter-based</option>
+    <option value="geometric">Geometric construction</option>
+    <option value="abstract">Abstract artistic</option>
+   </select>
+   <div class="actions"><button class="primary" id="generate">✧ Generate three sigils</button><button class="secondary" id="clearPhrase">Clear</button></div>
+   <p class="note">Tip: try a concise phrase. The same phrase and method will always produce the same three designs in this version.</p>
+  </div>
+  <div class="panel">
+   <div class="eyebrow">A note on the process</div>
+   <h3 style="font-weight:normal;font-size:22px">Three paths, one phrase</h3>
+   <p class="note"><b style="color:var(--text)">Letter-based:</b> reduces repeated characters and builds a compact mark from the remaining letters.</p>
+   <p class="note"><b style="color:var(--text)">Geometric:</b> maps the phrase to points, lines, circles, and arcs.</p>
+   <p class="note"><b style="color:var(--text)">Abstract:</b> uses the phrase as a seed for an ornamental, balanced symbol.</p>
+   <p class="note">The combination setting creates one variation in each style.</p>
+  </div>
+ </div>
+ <div id="resultsArea" class="hidden">
+  <div style="display:flex;align-items:end;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap"><div><div class="eyebrow">Your designs</div><h2 style="font-size:28px">Three variations</h2></div><span class="note" id="resultPhrase"></span></div>
+  <div class="results" id="results"></div>
+ </div>
+</section>
+
+<section id="dictionary" class="view">
+ <div class="eyebrow">The Reference Library · 02</div><h2>Dictionary & Field Notes</h2>
+ <p class="lead">A growing starter collection of plants, minerals, symbols, and traditional objects. Search by name or browse a category.</p>
+ <input id="search" type="search" placeholder="Search entries, meanings, or topics…" aria-label="Search dictionary">
+ <div class="tools" id="filters">
+  <button class="tab active" data-filter="All">All</button><button class="tab" data-filter="Herbs">Herbs</button><button class="tab" data-filter="Crystals">Crystals</button><button class="tab" data-filter="Symbols">Symbols</button><button class="tab" data-filter="Tools">Tools</button><button class="tab" data-filter="Folklore">Folklore</button>
+ </div>
+ <div class="dictionary-grid" id="entries"></div>
+ <div class="disclaimer">Safety note: plant toxicity varies by species and preparation. Some crystals contain metals or fibers that should not be inhaled or used in drinking water. Spiritual associations are matters of tradition and belief, not scientifically established properties.</div>
+</section>
+
+<section id="practice" class="view">
+ <div class="eyebrow">The Working Pages · 03</div><h2>Craft & Practice</h2>
+ <p class="lead">A practical, beginner-friendly guide to creating personal symbols and exploring the imagery, history, and reflective customs found in different witchcraft traditions. Practices vary; there is no single universal rulebook.</p>
+ <div class="panel" style="margin:20px 0">
+  <div class="eyebrow">Lesson I · The art of sigil-making</div><h3>Making a personal sigil</h3>
+  <p>A sigil is a symbol that someone creates to represent an idea, value, reminder, or intention. Methods differ between artists and traditions. Treat your design as a creative focus or personal emblem—not as a guarantee that an event will happen.</p>
+  <ol>
+   <li><b>Choose a clear intention.</b> Write a short, positive phrase such as “I make room for curiosity” or “I will approach challenges thoughtfully.” Keep it personal and within your control.</li>
+   <li><b>Reduce the phrase.</b> Try removing spaces and repeated letters. Some letter-based methods also remove vowels; this is an optional artistic convention, not a requirement.</li>
+   <li><b>Find the shapes.</b> Look at the remaining letters and notice lines, angles, curves, loops, and intersections that could be combined.</li>
+   <li><b>Sketch several drafts.</b> Rotate, overlap, simplify, and reconnect the shapes. Try an asymmetrical version, a flowing version, and a geometric version.</li>
+   <li><b>Make it yours.</b> Add a small personal motif—perhaps a star, leaf, crescent, or dot pattern—if it helps the design express your idea.</li>
+   <li><b>Record the meaning.</b> Write the phrase, date, design choices, and what the symbol means to you in a journal. You can revise it whenever your meaning changes.</li>
+  </ol>
+  <p class="note">Try it in the Sigil Creator, then save a favorite design to My Collection. There is no objectively correct sigil shape.</p>
+  <button class="primary" data-go="creator">Open the Sigil Creator →</button>
+ </div>
+ <div class="grid">
+  <article class="panel"><div class="eyebrow">Lesson II · The four elements</div><h3>Earth, Air, Fire & Water</h3>
+   <p>Elemental symbolism appears in several philosophical, religious, and modern magical systems, but meanings are not identical across cultures.</p>
+   <ul><li><b>Earth:</b> often represents stability, growth, material life, and patience.</li><li><b>Air:</b> commonly represents thought, communication, breath, and learning.</li><li><b>Fire:</b> can symbolize transformation, energy, creativity, and resolve.</li><li><b>Water:</b> is often linked with emotion, change, cleansing, and intuition.</li></ul>
+   <p class="note">Reflection idea: choose one element as a journaling theme and list what it means to you. Use drawings or colors rather than physical hazards.</p>
+  </article>
+  <article class="panel"><div class="eyebrow">Lesson III · Lunar cycles</div><h3>Moon phases & symbolism</h3>
+   <ul><li><b>New Moon:</b> often used as a symbol of beginnings or quiet planning.</li><li><b>Waxing Moon:</b> the visible lit portion grows; some traditions associate it with building or development.</li><li><b>Full Moon:</b> often symbolizes fullness, culmination, or celebration.</li><li><b>Waning Moon:</b> the visible lit portion shrinks; some traditions connect it with review, release, or simplification.</li></ul>
+   <p>The lunar cycle takes about 29.5 days. These symbolic meanings are cultural or spiritual interpretations, not scientific effects on a person's fate or abilities.</p>
+  </article>
+  <article class="panel"><div class="eyebrow">Lesson IV · Plants & herbs</div><h3>Working with botanical lore</h3>
+   <p>Herbs have long histories in cooking, gardening, medicine, ceremony, and folklore. Their symbolic meanings depend on place and period.</p>
+   <ul><li>Research the plant's correct common and scientific names.</li><li>Compare folklore sources and note which culture or era a meaning comes from.</li><li>Use illustrations, pressed-plant references, or sealed culinary herbs for study.</li><li>Never taste, burn, inhale, or apply an unidentified plant or essential oil as an experiment.</li></ul>
+   <p class="note">A plant's traditional association does not prove a medical benefit. Some plants are toxic and essential oils can be concentrated irritants.</p>
+  </article>
+  <article class="panel"><div class="eyebrow">Lesson V · Stones & minerals</div><h3>Crystals, rocks & minerals</h3>
+   <p>Many contemporary crystal practices assign symbolic themes to stones—for example, amethyst with reflection or rose quartz with compassion. These are belief-based associations, not established healing properties.</p>
+   <ul><li>Learn the mineral name, composition, hardness, and how it forms.</li><li>Keep mineral specimens dry unless you know they are water-safe.</li><li>Do not grind, cut, heat, or inhale mineral dust.</li><li>Use a photo, drawing, or smooth handled specimen for a symbolic altar or study display.</li></ul>
+  </article>
+  <article class="panel"><div class="eyebrow">Lesson VI · Tools & symbols</div><h3>Everyday objects in practice</h3>
+   <p>Books, bowls, fabric, bells, artwork, and found natural objects can become meaningful symbols in a personal practice. Their meanings are chosen by the person or community using them.</p>
+   <ul><li><b>Journal:</b> record ideas, sources, reflections, and changes in meaning.</li><li><b>Cloth or small tray:</b> create a tidy place for drawings or keepsakes.</li><li><b>Bell or chime:</b> use sound as a mindful transition if appropriate for your space.</li><li><b>Symbol cards:</b> collect images and write down their historical context.</li></ul>
+   <p class="note">You do not need special tools or purchases. Avoid open flames, sharp objects, unknown powders, and mixing household substances.</p>
+  </article>
+  <article class="panel"><div class="eyebrow">Lesson VII · Build your own practice</div><h3>Reflection & research journal</h3>
+   <ol><li>Write one question you want to explore.</li><li>Find at least two reliable sources, ideally including a source from the culture being discussed.</li><li>Separate documented history, modern spiritual belief, and your own interpretation.</li><li>Record what you learned and what remains uncertain.</li><li>Revisit your notes later and update them when you find better information.</li></ol>
+   <p>Respect living religions and cultural traditions. Avoid presenting a practice from one community as universal or borrowing sacred practices without understanding their context.</p>
+  </article>
+ </div>
+ <div class="disclaimer"><b>A grounded note:</b> Witchcraft is a broad term covering diverse historical, cultural, religious, and modern practices. This guide is for creative exploration and learning. Spiritual meanings are not scientific guarantees, and none of these activities replaces medical, mental-health, or other professional care.</div>
+</section>
+
+<section id="collection" class="view">
+ <div class="eyebrow">Personal archive · 04</div><h2>My Collection</h2>
+ <p class="lead">Sigils and dictionary entries you save are kept in this browser on this device.</p>
+ <div class="eyebrow">Saved sigils</div><div id="savedSigils" class="saved-list" style="margin:14px 0 30px"></div>
+ <div class="eyebrow">Favorite entries</div><div id="savedEntries" class="dictionary-grid"></div>
+ <div class="actions"><button class="secondary" id="exportData">Export collection backup</button><button class="secondary" id="clearSaved">Clear saved items</button></div>
+ <p class="note">Export creates a JSON backup file. Clearing saved items cannot be undone unless you have exported a backup.</p>
+</section>
+</main>
+<footer>THE DIGITAL GRIMOIRE · AN EDUCATIONAL REFERENCE & CREATIVE TOOL</footer>
+<script>
+const $=s=>document.querySelector(s);
+const entries=[
+ {name:"Rosemary",category:"Herbs",summary:"An aromatic evergreen herb used in cooking and recorded in many European folk traditions.",association:"Often associated in European folklore with remembrance, fidelity, and protection.",context:"Rosemary (Salvia rosmarinus) is a Mediterranean shrub. Its leaves are used as a culinary herb.",safety:"Do not ingest concentrated essential oil. Culinary use is different from medicinal dosing."},
+ {name:"Lavender",category:"Herbs",summary:"A fragrant flowering plant with a long history in gardens, perfumery, and household traditions.",association:"Often linked in modern folk practice with calm, rest, and purification.",context:"Lavender refers to several plants in the genus Lavandula. Dried flowers are used in sachets and fragrance.",safety:"Essential oils can irritate skin and may be unsafe for pets. Do not ingest essential oil."},
+ {name:"Bay Laurel",category:"Herbs",summary:"An evergreen tree whose leaves are widely used as a culinary seasoning.",association:"In ancient Greek and Roman traditions, laurel wreaths were associated with victory and poetic achievement.",context:"Laurus nobilis is the culinary bay. It is not the same as every plant called bay.",safety:"Use only correctly identified culinary bay leaves in food; some lookalikes are toxic."},
+ {name:"Chamomile",category:"Herbs",summary:"A daisy-like flowering plant commonly used in herbal teas and traditional preparations.",association:"In some contemporary practices, associated with rest, gentleness, and good fortune.",context:"German chamomile and Roman chamomile are different species with different uses.",safety:"May trigger allergic reactions, especially in people sensitive to ragweed-family plants. Ask a clinician about interactions before medicinal use."},
+ {name:"Amethyst",category:"Crystals",summary:"A purple variety of quartz, colored by trace elements and natural irradiation.",association:"In various historical and modern traditions, associated with clarity, reflection, or sobriety.",context:"Amethyst is silicon dioxide (SiO₂), hardness 7 on the Mohs scale.",safety:"Do not use crystals as substitutes for medical care. Avoid grinding or inhaling mineral dust."},
+ {name:"Obsidian",category:"Crystals",summary:"A naturally occurring volcanic glass formed when lava cools rapidly.",association:"Some modern spiritual traditions associate obsidian with grounding or reflection.",context:"Obsidian is not a crystal in the strict mineralogical sense because it lacks an ordered crystal structure.",safety:"Broken obsidian can have very sharp edges. Handle carefully; do not ingest or place in drinking water."},
+ {name:"Rose Quartz",category:"Crystals",summary:"A pink variety of quartz, commonly used in carvings and jewelry.",association:"Often associated in contemporary crystal traditions with affection, compassion, and emotional warmth.",context:"Rose quartz is a silicon dioxide mineral; its pink color is linked to microscopic inclusions or defects.",safety:"Do not ingest crystal preparations or use mineral water infusions."},
+ {name:"Clear Quartz",category:"Crystals",summary:"A transparent or translucent variety of silicon dioxide found worldwide.",association:"In some modern crystal practices, associated with focus or amplification of intention.",context:"Quartz has a hardness of 7 on the Mohs scale and is used in electronics because of its piezoelectric properties.",safety:"Avoid inhaling quartz dust; cutting or grinding requires specialist safety controls."},
+ {name:"Pentacle",category:"Symbols",summary:"A five-pointed star, often enclosed within a circle.",association:"Used in several esoteric and religious contexts; meanings vary by tradition and orientation.",context:"The pentagram has a long history in Greek, Jewish, Christian, and Western esoteric symbolism.",safety:"Symbol meanings are not universal. Check the cultural or religious context before interpreting it."},
+ {name:"Triple Moon",category:"Symbols",summary:"A modern emblem showing waxing crescent, full moon, and waning crescent forms.",association:"Commonly used in some contemporary Pagan and Wiccan contexts to represent lunar cycles and the Maiden, Mother, Crone motif.",context:"Its current popular form is associated with modern Pagan movements rather than one universal ancient source.",safety:"Interpretations differ between communities and individuals."},
+ {name:"Spiral",category:"Symbols",summary:"A curved line winding around a center, found in art across many places and periods.",association:"Depending on context, spirals may represent cycles, growth, movement, or the natural world.",context:"Spiral motifs appear in prehistoric and historic art worldwide; a specific meaning cannot be assumed without context.",safety:"Avoid assigning one meaning to every spiral or culture."},
+ {name:"Candle",category:"Tools",summary:"A source of light used in domestic, religious, ceremonial, and memorial settings.",association:"In different traditions, candlelight can symbolize remembrance, hope, devotion, or focus.",context:"Candles appear in many religious and secular customs; practices vary widely.",safety:"Never leave a flame unattended. Keep candles away from fabric, paper, pets, and drafts; an adult should supervise use."},
+ {name:"Mortar and Pestle",category:"Tools",summary:"A bowl and grinding tool used to crush or mix ingredients.",association:"Often appears in modern depictions of herbal craft and traditional apothecaries.",context:"Mortars and pestles have been used for food, pigments, medicines, and laboratory work across many cultures.",safety:"Use separate, food-safe equipment for food. Never grind unknown plants, minerals, or chemicals."},
+ {name:"Moon Phases",category:"Folklore",summary:"The changing visible shape of the Moon as it orbits Earth.",association:"Many cultures have calendars, stories, and customs connected to lunar cycles.",context:"The cycle from new Moon to new Moon takes about 29.5 days. The phases are caused by changing Sun-Earth-Moon geometry.",safety:"Folklore about lunar influence is cultural belief; it should not be confused with established scientific effects."}
+];
+let activeFilter="All", generated=[];
+function getStore(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch{return []}}
+function setStore(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="collection")renderCollection();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));
+function hashString(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed>>>0;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function cleanLetters(s){return s.toUpperCase().replace(/[^A-Z]/g,"").replace(/[AEIOU]/g,"").split("").filter((c,i,a)=>a.indexOf(c)===i)}
+function drawSigil(canvas,phrase,style,index){
+ const ctx=canvas.getContext("2d"),w=canvas.width=520,h=canvas.height=520,cx=260,cy=260;
+ const seed=hashString(phrase+"|"+style+"|"+index),r=rng(seed);
+ ctx.fillStyle="#ded3bd";ctx.fillRect(0,0,w,h);
+ // Warm, lightly aged paper with restrained flecks.
+ for(let i=0;i<100;i++){ctx.fillStyle=`rgba(66,48,38,${r()*.075})`;ctx.beginPath();ctx.arc(r()*w,r()*h,.35+r()*1.1,0,Math.PI*2);ctx.fill()}
+ ctx.strokeStyle="#28221f";ctx.fillStyle="#28221f";ctx.lineCap="round";ctx.lineJoin="round";
+ const line=(v=3)=>ctx.lineWidth=v;
+ const strokePath=(fn,weight=3,ghost=true)=>{
+   ctx.save();line(weight);fn();ctx.stroke();
+   if(ghost){ctx.globalAlpha=.19;ctx.translate(1.1,-.8);line(Math.max(1,weight*.48));fn();ctx.stroke()}
+   ctx.restore();
+ };
+ const dot=(x,y,rad=3)=>{ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill()};
+ const ellipse=(x,y,rx,ry,rot=0)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot,0,Math.PI*2);ctx.stroke()};
+ const star=(x,y,s=7)=>{ctx.beginPath();ctx.moveTo(x-s,y);ctx.lineTo(x+s,y);ctx.moveTo(x,y-s);ctx.lineTo(x,y+s);ctx.stroke()};
+ const letters=cleanLetters(phrase).slice(0,14)||"GRIMOIRE".split("");
+ // Use a compact, open glyph area like a sigil drawn in the margin of a notebook.
+ // Each variation has a different visual grammar, while the phrase seed changes its structure.
+ const family=style==="traditional"?0:style==="geometric"?1:2;
+ const flip=r()>.5?-1:1, lean=(r()-.5)*.28, span=105+r()*32;
+ const pts=[];
+ for(let i=0;i<Math.min(letters.length,7);i++){
+   const a=-Math.PI/2+i*(Math.PI*2/Math.min(letters.length,7));
+   pts.push({x:cx+Math.cos(a)*(35+r()*58),y:cy+Math.sin(a)*(35+r()*58),ch:letters[i]});
+ }
+ if(family===0){
+   // Letter-derived rune: upright spine, joined branches, hooks and a few letter fragments.
+   const n=Math.min(letters.length,6),top=cy-span,bottom=cy+span;
+   strokePath(()=>{ctx.beginPath();ctx.moveTo(cx-12, bottom);ctx.quadraticCurveTo(cx+12,cy+25,cx+lean*70,top);},4);
+   for(let i=0;i<n;i++){
+     const y=top+25+i*(span*1.55/Math.max(1,n-1)),side=(i%2?1:-1)*flip;
+     const len=24+(letters[i].charCodeAt(0)%34);
+     strokePath(()=>{ctx.beginPath();ctx.moveTo(cx+lean*(y-cy),y);ctx.quadraticCurveTo(cx+side*len*.55,y-10*side,cx+side*len,y-22*side);},2.8);
+     if(i%2===0){strokePath(()=>{ctx.beginPath();ctx.moveTo(cx+side*len*.45,y-10*side);ctx.quadraticCurveTo(cx+side*(len+23),y-42*side,cx+side*(len+14),y-58*side);},2.4)}
+     if(i%3===1)dot(cx+side*(len+7),y-20*side,2.8);
+   }
+   // One distinctive loop or crossing mark, not a surrounding frame.
+   if(r()>.35)strokePath(()=>{ctx.beginPath();ctx.moveTo(cx-5,cy+15);ctx.bezierCurveTo(cx-75,cy-55,cx+70,cy-100,cx+40,cy-35);ctx.bezierCurveTo(cx+22,cy+5,cx-22,cy-10,cx-8,cy-42);},2.7);
+   else strokePath(()=>{ctx.beginPath();ctx.moveTo(cx-65,cy-5);ctx.lineTo(cx+62,cy+18);ctx.moveTo(cx-24,cy-75);ctx.lineTo(cx+34,cy+78);},2.8);
+ }else if(family===1){
+   // Angular bindrune: diamonds, forks, crossings and a strong vertical/horizontal axis.
+   const width=72+r()*30,height=145+r()*30;
+   strokePath(()=>{ctx.beginPath();ctx.moveTo(cx,cy-height);ctx.lineTo(cx,cy+height);},3.8);
+   const diamonds=2+Math.floor(r()*2);
+   for(let i=0;i<diamonds;i++){
+     const y=cy-height*.62+i*(height*1.18/Math.max(1,diamonds-1)),s=23+r()*18;
+     strokePath(()=>{ctx.beginPath();ctx.moveTo(cx,y-s);ctx.lineTo(cx+s,y);ctx.lineTo(cx,y+s);ctx.lineTo(cx-s,y);},2.8);
+   }
+   strokePath(()=>{ctx.beginPath();ctx.moveTo(cx-width,cy-35);ctx.lineTo(cx+width,cy+35);ctx.moveTo(cx-width*.65,cy+85);ctx.lineTo(cx+width*.7,cy-90);},3);
+   if(r()>.45)strokePath(()=>{ctx.beginPath();ctx.moveTo(cx,cy-height*.9);ctx.lineTo(cx+48*flip,cy-height*.62);ctx.lineTo(cx+12*flip,cy-height*.36);},2.5);
+   dot(cx,cy+height+13,3);
+ }else{
+   // Organic hand-drawn mark: asymmetrical loops, long sweeps, curls and dotted accents.
+   const side=flip;
+   strokePath(()=>{ctx.beginPath();ctx.moveTo(cx-15,cy+145);ctx.bezierCurveTo(cx-90,cy+70,cx+75,cy+28,cx+15,cy-25);ctx.bezierCurveTo(cx-45,cy-82,cx-5,cy-135,cx+43,cy-112);ctx.bezierCurveTo(cx+88,cy-90,cx+50,cy-42,cx+25,cy-65);},3.4);
+   strokePath(()=>{ctx.beginPath();ctx.moveTo(cx-105,cy+15);ctx.quadraticCurveTo(cx-20,cy-12,cx+15,cy+8);ctx.quadraticCurveTo(cx+70,cy+43,cx+105,cy-5);},2.8);
+   strokePath(()=>{ctx.beginPath();ctx.moveTo(cx+side*22,cy+120);ctx.quadraticCurveTo(cx+side*75,cy+70,cx+side*82,cy+25);ctx.quadraticCurveTo(cx+side*88,cy-3,cx+side*55,cy+3);},2.3);
+   for(let i=0;i<5;i++){let a=r()*Math.PI*2,rad=65+r()*95;dot(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad,1.7+r()*1.4)}
+   if(r()>.4)ellipse(cx+side*68,cy-104,12,20,-.55);
+ }
+ // Phrase-specific little marks: letter count and character values subtly alter the silhouette.
+ for(let i=0;i<Math.min(letters.length,4);i++){
+   const ch=letters[i],a=(ch.charCodeAt(0)%8)*Math.PI/4;
+   if(ch.charCodeAt(0)%3===0)star(cx+Math.cos(a)*145,cy+Math.sin(a)*145,5);
+ }
+ // Hand-inked tiny moon and three-point accent, kept outside the main glyph.
+ ctx.save();ctx.strokeStyle="#70594d";ctx.globalAlpha=.55;line(1.4);
+ ctx.beginPath();ctx.arc(260,66,9,.35,Math.PI*1.7);ctx.stroke();
+ dot(286,68,1.5);dot(234,68,1.5);
+ ctx.restore();
+ // A few subtle uneven ink passes create a pen-drawn rather than vector-perfect finish.
+}
+function methodList(m){return m==="mixed"?["traditional","geometric","abstract"]:Array(3).fill(m)}
+function labelStyle(s){return ({traditional:"Letter-based",geometric:"Geometric",abstract:"Abstract"})[s]}
+function makeSigil(phrase,style,index){let c=document.createElement("canvas");drawSigil(c,phrase,style,index);return c}
+$("#generate").addEventListener("click",()=>{
+ const phrase=$("#phrase").value.trim();if(!phrase){$("#phrase").focus();alert("Enter a phrase before generating your sigils.");return}
+ generated=methodList($("#method").value).map((style,i)=>({phrase,style,index:i,seed:hashString(phrase+"|"+style+"|"+i)}));
+ $("#resultPhrase").textContent="“"+phrase+"”";const area=$("#results");area.innerHTML="";$("#resultsArea").classList.remove("hidden");
+ generated.forEach((g,i)=>{let card=document.createElement("div");card.className="sigil-card";let canvas=makeSigil(g.phrase,g.style,g.index);card.appendChild(canvas);let h=document.createElement("h3");h.textContent="Variation "+(i+1);card.appendChild(h);let sm=document.createElement("small");sm.textContent=labelStyle(g.style);card.appendChild(sm);let btn=document.createElement("button");btn.textContent="Save to collection";btn.addEventListener("click",()=>saveSigil(g));card.appendChild(btn);let dl=document.createElement("button");dl.textContent="Download PNG";dl.style.marginLeft="5px";dl.addEventListener("click",()=>downloadCanvas(canvas,"sigil-"+(i+1)+".png"));card.appendChild(dl);area.appendChild(card)});
+});
+$("#clearPhrase").addEventListener("click",()=>{$("#phrase").value="";$("#resultsArea").classList.add("hidden")});
+function downloadCanvas(canvas,name){let a=document.createElement("a");a.download=name;a.href=canvas.toDataURL("image/png");a.click()}
+function saveSigil(g){let arr=getStore("dg_sigils");let key=g.phrase+"|"+g.style+"|"+g.index;if(!arr.some(x=>x.key===key)){arr.push({...g,key});setStore("dg_sigils",arr);alert("Sigil saved to your collection.")}else alert("That sigil is already saved.")}
+function renderEntries(){
+ const q=$("#search").value.toLowerCase();const list=entries.filter(e=>(activeFilter==="All"||e.category===activeFilter)&&[e.name,e.category,e.summary,e.association,e.context].join(" ").toLowerCase().includes(q));
+ const root=$("#entries");root.innerHTML="";
+ if(!list.length){root.innerHTML='<div class="empty">No entries found. Try another search or category.</div>';return}
+ list.forEach(e=>{let card=document.createElement("article");card.className="entry";let top=document.createElement("div");top.className="entry-top";let title=document.createElement("h3");title.textContent=e.name;let tag=document.createElement("span");tag.className="tag";tag.textContent=e.category;top.append(title,tag);card.append(top);let p=document.createElement("p");p.textContent=e.summary;card.append(p);let details=document.createElement("details");let summary=document.createElement("summary");summary.textContent="Read field notes";summary.style.cssText="color:var(--gold);cursor:pointer;font:12px Arial,sans-serif";details.append(summary);["Traditional associations: "+e.association,"Background: "+e.context,"Safety: "+e.safety].forEach(t=>{let x=document.createElement("p");x.textContent=t;details.append(x)});card.append(details);let fav=document.createElement("button");fav.textContent=getStore("dg_favs").includes(e.name)?"★ Saved":"☆ Save entry";fav.addEventListener("click",()=>toggleFavorite(e.name));card.append(fav);root.append(card)});
+}
+function toggleFavorite(name){let a=getStore("dg_favs");a=a.includes(name)?a.filter(x=>x!==name):[...a,name];setStore("dg_favs",a);renderEntries();renderCollection()}
+$("#search").addEventListener("input",renderEntries);
+document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("active",x===b));renderEntries()}));
+function renderCollection(){
+ const sigils=getStore("dg_sigils"),fav=getStore("dg_favs");const sr=$("#savedSigils");sr.innerHTML="";
+ if(!sigils.length)sr.innerHTML='<div class="empty">No saved sigils yet.<br>Create a design and save it here.</div>';
+ sigils.forEach((g,i)=>{let card=document.createElement("div");card.className="saved-item";let c=makeSigil(g.phrase,g.style,g.index);card.append(c);let p=document.createElement("p");p.textContent=g.phrase+" · "+labelStyle(g.style);card.append(p);let dl=document.createElement("button");dl.className="secondary";dl.textContent="Download";dl.addEventListener("click",()=>downloadCanvas(c,"saved-sigil-"+(i+1)+".png"));let rm=document.createElement("button");rm.className="secondary";rm.textContent="Remove";rm.style.marginLeft="6px";rm.addEventListener("click",()=>{let a=getStore("dg_sigils");a.splice(i,1);setStore("dg_sigils",a);renderCollection()});card.append(dl,rm);sr.append(card)});
+ const er=$("#savedEntries");er.innerHTML="";if(!fav.length)er.innerHTML='<div class="empty">No favorite entries yet.<br>Save entries from the dictionary.</div>';
+ fav.forEach(n=>{let e=entries.find(x=>x.name===n);if(!e)return;let c=document.createElement("div");c.className="entry";let h=document.createElement("h3");h.textContent=e.name;let p=document.createElement("p");p.textContent=e.category+" · "+e.summary;let b=document.createElement("button");b.textContent="Remove favorite";b.addEventListener("click",()=>toggleFavorite(n));c.append(h,p,b);er.append(c)});
+}
+$("#exportData").addEventListener("click",()=>{let data={sigils:getStore("dg_sigils"),favorites:getStore("dg_favs")};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="digital-grimoire-collection.json";a.click();URL.revokeObjectURL(a.href)});
+$("#clearSaved").addEventListener("click",()=>{if(confirm("Clear all saved sigils and favorite entries from this browser?")){setStore("dg_sigils",[]);setStore("dg_favs",[]);renderCollection();renderEntries()}});
+renderEntries();renderCollection();
+</script>
+</body>
+</html>
